@@ -1,0 +1,13 @@
+
+.demographics-chart-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  padding: 10px;
+}
+
+@media (max-width: 576px) {
+  .demographics-chart-container {
+    height: 230px;
+  }
+}

@@ -1,0 +1,35 @@
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">K</div>
+    <div>
+      <h3>Kloudspot</h3>
+      <span>CROWD MANAGEMENT</span>
+    </div>
+  </div>
+
+  <div class="menu-label">MAIN MENU</div>
+
+  <nav class="nav-menu">
+    <a routerLink="/dashboard"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      <span class="menu-icon">▦</span>
+      <span>Overview</span>
+    </a>
+
+    <a routerLink="/dashboard/crowd-entries"
+       routerLinkActive="active">
+      <span class="menu-icon">♙</span>
+      <span>Crowd Entries</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button type="button" class="logout-btn" (click)="logout()">
+      <span class="menu-icon">↪</span>
+      Logout
+    </button>
+    <div class="sidebar-version">Kloudspot Dashboard v1.0</div>
+  </div>
+</aside>

@@ -1,0 +1,161 @@
+
+.top-header {
+  height: 82px;
+  background: #fff;
+  border-bottom: 1px solid #e8ebed;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-title {
+  h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    color: #202124;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #8b9299;
+  }
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.site-selector {
+  min-width: 190px;
+
+  .site-select {
+    width: 100%;
+    padding: 9px 30px 9px 12px;
+    border: 1px solid #e8ebed;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 13px;
+    color: #202124;
+    outline: none;
+    cursor: pointer;
+
+    &:focus {
+      border-color: #174b48;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.icon-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  font-size: 23px;
+  cursor: pointer;
+  color: #202124;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 7px;
+  height: 7px;
+  background: #e45d5d;
+  border-radius: 50%;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #dcefeb;
+  color: #174b48;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+
+  strong {
+    font-size: 12px;
+  }
+
+  span {
+    font-size: 11px;
+    color: #8b9299;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-header {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  .site-selector {
+    min-width: 140px;
+  }
+
+  .profile-info {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-title {
+    h2 {
+      font-size: 15px;
+    }
+
+    p {
+      display: none;
+    }
+  }
+
+  .site-selector {
+  min-width: 190px;
+  position: relative;
+  z-index: 101;
+
+  .site-select {
+    display: block;
+    width: 100%;
+    min-height: 38px;
+    padding: 9px 30px 9px 12px;
+    border: 1px solid #e8ebed;
+    border-radius: 7px;
+    background-color: #fff;
+    color: #202124;
+    font-size: 13px;
+    cursor: pointer;
+    pointer-events: auto;
+    appearance: auto;
+    -webkit-appearance: menulist;
+  }
+}
+}

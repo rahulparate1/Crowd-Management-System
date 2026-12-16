@@ -1,0 +1,216 @@
+
+<div class="overview">
+
+  <!-- Page heading -->
+  <div class="page-heading">
+    <div>
+      <h2>Overview</h2>
+      <p>Monitor your crowd activity and analytics.</p>
+    </div>
+
+    <div class="date-filter">
+      <span>◷</span>
+      Today
+      <span>⌄</span>
+    </div>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="metrics-grid">
+    @for (metric of metrics; track metric.title) {
+      <div class="metric-card">
+        <div class="metric-top">
+          <span>{{ metric.title }}</span>
+          <div class="metric-icon">{{ metric.icon }}</div>
+        </div>
+
+        <h3>{{ metric.value }}</h3>
+        <p>{{ metric.subtitle }}</p>
+      </div>
+    }
+  </div>
+
+  <!-- Charts section -->
+  <div class="charts-grid">
+
+    <!-- Occupancy Overview -->
+    <div class="dashboard-card occupancy-card">
+      <div class="card-heading">
+        <div>
+          <h3>Occupancy Overview</h3>
+          <p>Live occupancy across zones</p>
+        </div>
+        <span class="live-indicator">● Live</span>
+      </div>
+
+      <!-- Occupancy API Data -->
+      <!-- <div class="chart-placeholder">
+
+        @if (occupancyLoading) {
+          <p>Loading occupancy data...</p>
+        }
+
+        @if (occupancyError) {
+          <p class="text-danger">{{ occupancyError }}</p>
+        }
+
+        @if (!occupancyLoading && !occupancyError) {
+
+          @if (occupancyData.length > 0) {
+
+            <div class="occupancy-data">
+
+              @for (item of occupancyData; track item.utc) {
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span>{{ item.local }}</span>
+                  <strong>{{ item.avg }}</strong>
+                </div>
+              }
+
+            </div>
+
+          } @else {
+            <div class="placeholder-icon">▥</div>
+            <p>No occupancy records available</p>
+            <small>Occupancy data will appear here when available.</small>
+          }
+
+        }
+
+      </div> -->
+    
+<div class="chart-placeholder">
+
+  @if (occupancyLoading) {
+    <p>Loading occupancy data...</p>
+  }
+
+  @if (occupancyError) {
+    <p class="text-danger">{{ occupancyError }}</p>
+  }
+
+  @if (!occupancyLoading && !occupancyError) {
+    @if (occupancyData.length > 0) {
+      <!-- <app-occupancy-chart
+        [data]="occupancyData">
+      </app-occupancy-chart> -->
+      <app-occupancy-chart [data]="occupancyData">
+</app-occupancy-chart>
+    } @else {
+      <p>No occupancy records available.</p>
+    }
+  }
+
+</div>
+
+    </div>
+
+  <!-- Demographics -->
+<div class="dashboard-card demographics-card">
+  <div class="card-heading">
+    <div>
+      <h3>Demographics</h3>
+      <p>Visitor distribution</p>
+    </div>
+  </div>
+
+  @if (demographicsLoading) {
+    <p>Loading demographics...</p>
+  }
+  @else if (demographicsError) {
+    <p class="text-danger">{{ demographicsError }}</p>
+  }
+  @else if (demographicsData.length > 0) {
+    <app-demographics-chart
+      [data]="demographicsData">
+    </app-demographics-chart>
+  }
+  @else {
+    <div class="chart-placeholder">
+      <div class="placeholder-icon">◉</div>
+      <p>No demographics data available</p>
+      <small>Waiting for analytics data</small>
+    </div>
+  }
+</div>
+
+  </div>
+
+  <!-- Alerts -->
+  <!-- <div class="dashboard-card alerts-card">
+    <div class="card-heading">
+      <div>
+        <h3>Recent Alerts</h3>
+        <p>Latest crowd activity notifications</p>
+      </div>
+
+      <span class="alert-count">0 Alerts</span>
+    </div>
+
+    <div class="empty-alerts">
+      <div class="placeholder-icon">♧</div>
+      <p>No alerts available</p>
+      <small>New alerts will appear here when received.</small>
+    </div>
+  </div> -->
+
+  <!-- Entry Exit Records -->
+<div class="dashboard-card entry-exit-card">
+
+  <div class="card-heading">
+    <div>
+      <h3>Entry / Exit Records</h3>
+      <p>Visitor movement details</p>
+    </div>
+  </div>
+
+  @if (entryExitLoading) {
+    <p>Loading entry/exit records...</p>
+  }
+  @else if (entryExitError) {
+    <p class="text-danger">{{ entryExitError }}</p>
+  }
+  @else if (entryExitRecords.length > 0) {
+
+    <div class="table-responsive">
+      <table class="table align-middle">
+
+        <thead>
+          <tr>
+            <th>Person</th>
+            <th>Zone</th>
+            <th>Entry Time</th>
+            <th>Exit Time</th>
+            <th>Dwell Time</th>
+            <th>Severity</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (record of entryExitRecords; track $index) {
+            <tr>
+              <td>{{ record.personName || record.personId }}</td>
+              <td>{{ record.zoneName }}</td>
+              <td>{{ record.entryLocal }}</td>
+              <td>{{ record.exitLocal || 'Still Inside' }}</td>
+              <td>{{ record.dwellMinutes }} min</td>
+              <td>{{ record.severity || 'N/A' }}</td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+    </div>
+
+  }
+  @else {
+    <div class="chart-placeholder">
+      <p>No entry/exit records available</p>
+      <small>Visitor movement data will appear here.</small>
+    </div>
+  }
+
+</div>
+
+</div>
+<app-alerts-panel [alerts]="alerts"></app-alerts-panel>

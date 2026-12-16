@@ -1,0 +1,67 @@
+
+<header class="top-header">
+
+  <div class="header-title">
+    <h2>Crowd Solutions</h2>
+    <p>Real-time crowd intelligence platform</p>
+  </div>
+
+  <div class="header-actions">
+
+    <!-- Dynamic Site Selector -->
+    <div class="site-selector">
+      <!-- <select
+  class="site-select"
+  id="siteSelect"
+  [value]="selectedSiteId"
+  (change)="onSiteChange($event)"
+  [disabled]="loadingSites">
+
+  @for (site of sites; track site.siteId) {
+    <option [value]="site.siteId">
+      {{ site.name }}
+    </option>
+  }
+
+</select> -->
+<select
+  class="site-select"
+  id="siteSelect"
+  [value]="selectedSiteId"
+  (change)="onSiteChange($event)"
+  [disabled]="loadingSites || sites.length === 0">
+
+  <option value="" disabled>Select Site</option>
+
+  @for (site of sites; track site.siteId) {
+    <option [value]="site.siteId">
+      {{ site.name }}
+    </option>
+  }
+</select>
+      @if (siteError) {
+        <small class="text-danger">{{ siteError }}</small>
+      }
+    </div>
+
+    <!-- Notification -->
+    <button class="icon-btn" type="button" aria-label="Notifications">
+      ♧
+      <span class="notification-dot"></span>
+    </button>
+
+    <!-- Profile -->
+    <div class="profile">
+
+      <div class="profile-avatar">A</div>
+
+      <div class="profile-info">
+        <strong>Test Account</strong>
+        <span>Admin</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

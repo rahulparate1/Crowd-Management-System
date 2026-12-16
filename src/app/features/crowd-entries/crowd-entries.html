@@ -1,0 +1,122 @@
+
+<div class="crowd-entries-page">
+
+  <div class="page-header">
+    <div>
+      <h2>Crowd Entries</h2>
+      <p>Monitor visitor entry and exit activities</p>
+    </div>
+
+    <div class="total-visitors">
+      <span>Total Visitors</span>
+      <strong>{{ totalRecords }}</strong>
+    </div>
+  </div>
+
+  <div class="entries-card">
+
+    <div class="table-header">
+      <div>
+        <h3>Visitor Records</h3>
+        <p>Recent visitor activity for selected site</p>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="entries-table">
+
+        <thead>
+          <tr>
+            <th>Visitor Name</th>
+            <th>Zone</th>
+            <th>Entry Time</th>
+            <th>Exit Time</th>
+            <th>Dwell Time</th>
+            <th>Severity</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @if (loading) {
+            <tr>
+              <td colspan="6" class="text-center">
+                Loading visitor records...
+              </td>
+            </tr>
+          }
+
+          @else if (error) {
+            <tr>
+              <td colspan="6" class="text-center error-message">
+                {{ error }}
+              </td>
+            </tr>
+          }
+
+          @else if (records.length === 0) {
+            <tr>
+              <td colspan="6" class="text-center empty-row">
+                <div class="empty-icon">◎</div>
+                <strong>No visitor records found</strong>
+                <p>No entry/exit activity available for this period.</p>
+              </td>
+            </tr>
+          }
+
+          @else {
+            @for (record of records; track record.personId + '-' + record.entryUtc) {
+              <tr>
+                <td><strong>{{ record.personName || 'Unknown' }}</strong></td>
+                <td>{{ record.zoneName || '—' }}</td>
+                <td>{{ record.entryLocal || '—' }}</td>
+                <td>{{ record.exitLocal || '—' }}</td>
+                <td>{{ record.dwellMinutes ?? '—' }} min</td>
+                <td>
+                  <span class="severity-badge"
+                    [class.high]="record.severity?.toLowerCase() === 'high'"
+                    [class.medium]="record.severity?.toLowerCase() === 'medium'"
+                    [class.low]="record.severity?.toLowerCase() === 'low'">
+                    {{ record.severity || '—' }}
+                  </span>
+                </td>
+              </tr>
+            }
+          }
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+
+      <span class="pagination-info">
+        Showing {{ records.length }} of {{ totalRecords }} records
+      </span>
+
+      <div class="pagination-controls">
+
+        <button
+          type="button"
+          [disabled]="currentPage <= 1 || loading"
+          (click)="changePage(currentPage - 1)">
+          Previous
+        </button>
+
+        <span class="current-page">
+          Page {{ currentPage }} of {{ totalPages || 1 }}
+        </span>
+
+        <button
+          type="button"
+          [disabled]="currentPage >= totalPages || loading"
+          (click)="changePage(currentPage + 1)">
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="alerts-container">
+
+  <div class="alerts-header">
+    <div>
+      <h3>Crowd Alerts</h3>
+      <p>Live crowd monitoring and notifications</p>
+    </div>
+
+    <span class="alert-count">
+      {{ alerts.length }} Active
+    </span>
+  </div>
+
+  @if (alerts.length > 0) {
+
+    <div class="alerts-list">
+      @for (alert of alerts; track $index) {
+        <div class="alert-item">
+
+          <div class="alert-icon">
+            !
+          </div>
+
+          <div class="alert-details">
+            <h4>{{ alert.title }}</h4>
+            <p>{{ alert.message }}</p>
+            <small>{{ alert.zoneName }}</small>
+          </div>
+
+          <span class="severity">
+            {{ alert.severity }}
+          </span>
+
+        </div>
+      }
+    </div>
+
+  }
+  @else {
+    <div class="empty-alerts">
+      <div class="empty-icon">✓</div>
+      <h4>No active alerts</h4>
+      <p>There are currently no crowd alerts for this site.</p>
+    </div>
+  }
+
+</div>

@@ -1,0 +1,141 @@
+
+<div class="login-wrapper">
+
+  <div class="login-left">
+
+    <div class="brand">
+      <div class="brand-icon">K</div>
+      <span>kloudspot</span>
+    </div>
+
+    <div class="welcome-content">
+
+      <span class="welcome-label">SMART CROWD ANALYTICS</span>
+
+      <h1>
+        Welcome to the<br>
+        Crowd Management<br>
+        System
+      </h1>
+
+      <p>
+        Monitor crowd occupancy, understand visitor
+        behavior and manage your venue with real-time
+        analytics.
+      </p>
+
+      <div class="feature-list">
+        <div>✓ Live Occupancy Monitoring</div>
+        <div>✓ Real-time Crowd Analytics</div>
+        <div>✓ Visitor Insights & Reports</div>
+      </div>
+
+    </div>
+
+    <div class="left-footer">
+      © 2026 Kloudspot. All rights reserved.
+    </div>
+
+  </div>
+
+
+  <div class="login-right">
+
+    <div class="login-card">
+
+      <div class="mobile-brand">
+        <strong>kloudspot</strong>
+      </div>
+
+      <div class="login-heading">
+        <span class="subtitle">WELCOME BACK</span>
+
+        <h2>Sign in to your account</h2>
+
+        <p>
+          Enter your credentials to access your dashboard.
+        </p>
+      </div>
+
+
+      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+
+        <div class="form-group">
+
+          <label>Email Address</label>
+
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email address"
+            [class.invalid]="f['email'].touched && f['email'].invalid"
+          />
+
+          @if (f['email'].touched && f['email'].hasError('required')) {
+            <small class="error">Email is required.</small>
+          }
+
+          @if (f['email'].touched && f['email'].hasError('email')) {
+            <small class="error">Please enter a valid email.</small>
+          }
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>Password</label>
+
+          <div class="password-wrapper">
+
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              [class.invalid]="f['password'].touched && f['password'].invalid"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+          @if (f['password'].touched && f['password'].hasError('required')) {
+            <small class="error">Password is required.</small>
+          }
+
+          @if (f['password'].touched && f['password'].hasError('minlength')) {
+            <small class="error">Password must be at least 6 characters.</small>
+          }
+
+        </div>
+
+@if (errorMessage) {
+  <div class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+}
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="loading"
+        >
+          {{ loading ? 'Signing in...' : 'Sign In' }}
+        </button>
+
+      </form>
+
+      <div class="login-footer">
+        Secure access to your crowd management dashboard.
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

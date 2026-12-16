@@ -1,0 +1,36 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #174b48;
+  --secondary-color: #66aaa5;
+  --background-color: #f5f7f9;
+  --text-color: #202124;
+  --card-background: #ffffff;
+  --border-color: #e8ebed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
