@@ -1,4 +1,3 @@
-
 <header class="top-header">
 
   <div class="header-title">
@@ -10,37 +9,19 @@
 
     <!-- Dynamic Site Selector -->
     <div class="site-selector">
-      <!-- <select
-  class="site-select"
-  id="siteSelect"
-  [value]="selectedSiteId"
-  (change)="onSiteChange($event)"
-  [disabled]="loadingSites">
+      <select class="site-select" id="siteSelect" [value]="selectedSiteId" (change)="onSiteChange($event)"
+        [disabled]="loadingSites || sites.length === 0">
 
-  @for (site of sites; track site.siteId) {
-    <option [value]="site.siteId">
-      {{ site.name }}
-    </option>
-  }
+        <option value="" disabled>Select Site</option>
 
-</select> -->
-<select
-  class="site-select"
-  id="siteSelect"
-  [value]="selectedSiteId"
-  (change)="onSiteChange($event)"
-  [disabled]="loadingSites || sites.length === 0">
-
-  <option value="" disabled>Select Site</option>
-
-  @for (site of sites; track site.siteId) {
-    <option [value]="site.siteId">
-      {{ site.name }}
-    </option>
-  }
-</select>
+        @for (site of sites; track site.siteId) {
+        <option [value]="site.siteId">
+          {{ site.name }}
+        </option>
+        }
+      </select>
       @if (siteError) {
-        <small class="text-danger">{{ siteError }}</small>
+      <small class="text-danger">{{ siteError }}</small>
       }
     </div>
 

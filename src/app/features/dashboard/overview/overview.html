@@ -1,4 +1,3 @@
-
 <div class="overview">
 
   <!-- Page heading -->
@@ -18,15 +17,15 @@
   <!-- Metric Cards -->
   <div class="metrics-grid">
     @for (metric of metrics; track metric.title) {
-      <div class="metric-card">
-        <div class="metric-top">
-          <span>{{ metric.title }}</span>
-          <div class="metric-icon">{{ metric.icon }}</div>
-        </div>
-
-        <h3>{{ metric.value }}</h3>
-        <p>{{ metric.subtitle }}</p>
+    <div class="metric-card">
+      <div class="metric-top">
+        <span>{{ metric.title }}</span>
+        <div class="metric-icon">{{ metric.icon }}</div>
       </div>
+
+      <h3>{{ metric.value }}</h3>
+      <p>{{ metric.subtitle }}</p>
+    </div>
     }
   </div>
 
@@ -43,96 +42,56 @@
         <span class="live-indicator">● Live</span>
       </div>
 
-      <!-- Occupancy API Data -->
-      <!-- <div class="chart-placeholder">
+      <div class="chart-placeholder">
 
         @if (occupancyLoading) {
-          <p>Loading occupancy data...</p>
+        <p>Loading occupancy data...</p>
         }
 
         @if (occupancyError) {
-          <p class="text-danger">{{ occupancyError }}</p>
+        <p class="text-danger">{{ occupancyError }}</p>
         }
 
         @if (!occupancyLoading && !occupancyError) {
-
-          @if (occupancyData.length > 0) {
-
-            <div class="occupancy-data">
-
-              @for (item of occupancyData; track item.utc) {
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <span>{{ item.local }}</span>
-                  <strong>{{ item.avg }}</strong>
-                </div>
-              }
-
-            </div>
-
-          } @else {
-            <div class="placeholder-icon">▥</div>
-            <p>No occupancy records available</p>
-            <small>Occupancy data will appear here when available.</small>
-          }
-
+        @if (occupancyData.length > 0) {
+        <app-occupancy-chart [data]="occupancyData">
+        </app-occupancy-chart>
+        } @else {
+        <p>No occupancy records available.</p>
+        }
         }
 
-      </div> -->
-    
-<div class="chart-placeholder">
-
-  @if (occupancyLoading) {
-    <p>Loading occupancy data...</p>
-  }
-
-  @if (occupancyError) {
-    <p class="text-danger">{{ occupancyError }}</p>
-  }
-
-  @if (!occupancyLoading && !occupancyError) {
-    @if (occupancyData.length > 0) {
-      <!-- <app-occupancy-chart
-        [data]="occupancyData">
-      </app-occupancy-chart> -->
-      <app-occupancy-chart [data]="occupancyData">
-</app-occupancy-chart>
-    } @else {
-      <p>No occupancy records available.</p>
-    }
-  }
-
-</div>
+      </div>
 
     </div>
 
-  <!-- Demographics -->
-<div class="dashboard-card demographics-card">
-  <div class="card-heading">
-    <div>
-      <h3>Demographics</h3>
-      <p>Visitor distribution</p>
-    </div>
-  </div>
+    <!-- Demographics -->
+    <div class="dashboard-card demographics-card">
+      <div class="card-heading">
+        <div>
+          <h3>Demographics</h3>
+          <p>Visitor distribution</p>
+        </div>
+      </div>
 
-  @if (demographicsLoading) {
-    <p>Loading demographics...</p>
-  }
-  @else if (demographicsError) {
-    <p class="text-danger">{{ demographicsError }}</p>
-  }
-  @else if (demographicsData.length > 0) {
-    <app-demographics-chart
-      [data]="demographicsData">
-    </app-demographics-chart>
-  }
-  @else {
-    <div class="chart-placeholder">
-      <div class="placeholder-icon">◉</div>
-      <p>No demographics data available</p>
-      <small>Waiting for analytics data</small>
+      @if (demographicsLoading) {
+      <p>Loading demographics...</p>
+      }
+      @else if (demographicsError) {
+      <p class="text-danger">{{ demographicsError }}</p>
+      }
+      @else if (demographicsData.length > 0) {
+      <app-demographics-chart [data]="demographicsData">
+      </app-demographics-chart>
+      }
+      @else {
+      <div class="chart-placeholder">
+        <div class="placeholder-icon">◉</div>
+        <p>No demographics data available</p>
+        <small>Waiting for analytics data</small>
+      </div>
+      }
     </div>
-  }
-</div>
 
   </div>
 
@@ -155,22 +114,22 @@
   </div> -->
 
   <!-- Entry Exit Records -->
-<div class="dashboard-card entry-exit-card">
+  <div class="dashboard-card entry-exit-card">
 
-  <div class="card-heading">
-    <div>
-      <h3>Entry / Exit Records</h3>
-      <p>Visitor movement details</p>
+    <div class="card-heading">
+      <div>
+        <h3>Entry / Exit Records</h3>
+        <p>Visitor movement details</p>
+      </div>
     </div>
-  </div>
 
-  @if (entryExitLoading) {
+    @if (entryExitLoading) {
     <p>Loading entry/exit records...</p>
-  }
-  @else if (entryExitError) {
+    }
+    @else if (entryExitError) {
     <p class="text-danger">{{ entryExitError }}</p>
-  }
-  @else if (entryExitRecords.length > 0) {
+    }
+    @else if (entryExitRecords.length > 0) {
 
     <div class="table-responsive">
       <table class="table align-middle">
@@ -188,29 +147,29 @@
 
         <tbody>
           @for (record of entryExitRecords; track $index) {
-            <tr>
-              <td>{{ record.personName || record.personId }}</td>
-              <td>{{ record.zoneName }}</td>
-              <td>{{ record.entryLocal }}</td>
-              <td>{{ record.exitLocal || 'Still Inside' }}</td>
-              <td>{{ record.dwellMinutes }} min</td>
-              <td>{{ record.severity || 'N/A' }}</td>
-            </tr>
+          <tr>
+            <td>{{ record.personName || record.personId }}</td>
+            <td>{{ record.zoneName }}</td>
+            <td>{{ record.entryLocal }}</td>
+            <td>{{ record.exitLocal || 'Still Inside' }}</td>
+            <td>{{ record.dwellMinutes }} min</td>
+            <td>{{ record.severity || 'N/A' }}</td>
+          </tr>
           }
         </tbody>
 
       </table>
     </div>
 
-  }
-  @else {
+    }
+    @else {
     <div class="chart-placeholder">
       <p>No entry/exit records available</p>
       <small>Visitor movement data will appear here.</small>
     </div>
-  }
+    }
 
-</div>
+  </div>
 
 </div>
 <app-alerts-panel [alerts]="alerts"></app-alerts-panel>

@@ -62,17 +62,41 @@ export class OccupancyChartComponent implements OnChanges {
   };
 
   ngOnChanges(): void {
+
+    const chartData = this.data || [];
+
     this.barChartData = {
-      labels: this.data.map(item => item.local),
+      labels: chartData.map(item =>
+        this.formatDubaiTime(item.utc)
+      ),
       datasets: [
         {
           label: 'Average Occupancy',
-          data: this.data.map(item => Number(item.avg)),
+          data: chartData.map(item => Number(item.avg) || 0),
           backgroundColor: '#174b48',
           borderRadius: 6,
           barThickness: 35
         }
       ]
     };
+  }
+
+  private formatDubaiTime(timestamp: number): string {
+
+    if (timestamp == null || !Number.isFinite(Number(timestamp))) {
+      return 'Invalid date';
+    }
+
+    const date = new Date(Number(timestamp) * 1000);
+
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Dubai',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    }).format(date);
   }
 }
